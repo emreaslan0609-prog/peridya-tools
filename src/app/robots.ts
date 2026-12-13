@@ -1,12 +1,11 @@
 import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = "https://peridya.com";
+  const baseUrl = "https://www.peridya.com";
 
   // Paths that should never be crawled (non-content / redirect routes).
   const disallow = [
     "/api/",
-    "/_next/",
     "/admin/",
     "/private/",
     "/preview", // internal design-prototype route, not real content

@@ -15,15 +15,15 @@ export default function StructuredData({
   toolCategory,
   toolUrl,
 }: StructuredDataProps) {
-  const baseUrl = "https://peridya.com";
+  const baseUrl = "https://www.peridya.com";
   const allTools = getCatalogTools().filter((tool) => tool.available);
 
   const getWebsiteStructuredData = () => ({
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Browser Tools",
+    name: "Peridya",
     description:
-      "Free online browser-based tools for productivity. No servers, full privacy. Image tools, file converters, text utilities, and more.",
+      "Free online browser-based tools for productivity. Image tools, file converters, text utilities, and more.",
     url: baseUrl,
     potentialAction: {
       "@type": "SearchAction",
@@ -35,7 +35,7 @@ export default function StructuredData({
     },
     publisher: {
       "@type": "Organization",
-      name: "Browser Tools",
+      name: "Peridya",
       url: baseUrl,
       logo: {
         "@type": "ImageObject",
@@ -44,7 +44,7 @@ export default function StructuredData({
     },
     mainEntity: {
       "@type": "ItemList",
-      name: "Browser Tools Collection",
+      name: "Peridya Tools Collection",
       description: "Collection of free online tools",
       numberOfItems: allTools.length,
       itemListElement: allTools.map((tool, index) => ({
@@ -77,12 +77,12 @@ export default function StructuredData({
     dateModified: new Date().toISOString().split("T")[0],
     author: {
       "@type": "Organization",
-      name: "Browser Tools",
+      name: "Peridya",
       url: baseUrl,
     },
     publisher: {
       "@type": "Organization",
-      name: "Browser Tools",
+      name: "Peridya",
       url: baseUrl,
       logo: {
         "@type": "ImageObject",
@@ -100,7 +100,7 @@ export default function StructuredData({
   const getOrganizationStructuredData = () => ({
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Browser Tools",
+    name: "Peridya",
     description: "Free online browser-based tools for productivity",
     url: baseUrl,
     logo: {
@@ -111,13 +111,7 @@ export default function StructuredData({
     },
     sameAs: [
       "https://github.com/emreaslan0609-prog/peridya-tools",
-      "https://x.com/aghyadev",
     ],
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "customer service",
-      url: `${baseUrl}/coffee`,
-    },
   });
 
   const getStructuredData = () => {

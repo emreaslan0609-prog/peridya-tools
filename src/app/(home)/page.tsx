@@ -1,3 +1,4 @@
+import { hreflangLanguages } from "@/lib/locales";
 import Landing from "@/components/landing/landing";
 import StructuredData from "@/components/StructuredData";
 import { Metadata } from "next";
@@ -5,9 +6,9 @@ import { redirect } from "next/navigation";
 import { findFirstTool } from "@/lib/search-utils";
 
 export const metadata: Metadata = {
-  title: "Browser Tools - Free Online Tools for Productivity",
+  title: "150+ Free Online Tools & AI Utilities",
   description:
-    "Discover 30+ free browser-based tools for productivity. No servers, full privacy. Image tools, file converters, text utilities, and more. All tools work directly in your browser.",
+    "Free online PDF, image, video, audio, AI and developer tools. Convert, compress, edit and create in your browser. No signup required.",
   keywords: [
     "browser tools",
     "online tools",
@@ -20,9 +21,9 @@ export const metadata: Metadata = {
     "no server",
     "web tools",
   ],
-  authors: [{ name: "Browser Tools" }],
-  creator: "Browser Tools",
-  publisher: "Browser Tools",
+  authors: [{ name: "Peridya" }],
+  creator: "Peridya",
+  publisher: "Peridya",
   robots: {
     index: true,
     follow: true,
@@ -37,29 +38,30 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://peridya.com",
-    title: "Browser Tools - Free Online Tools for Productivity",
+    url: "https://www.peridya.com",
+    title: "150+ Free Online Tools & AI Utilities",
     description:
-      "Discover 30+ free browser-based tools for productivity. No servers, full privacy. Image tools, file converters, text utilities, and more.",
-    siteName: "Browser Tools",
+      "Free online PDF, image, video, audio, AI and developer tools. No signup required.",
+    siteName: "Peridya",
     images: [
       {
-        url: "/og-image.png",
+        url: "/peridya-og.png",
         width: 1200,
         height: 630,
-        alt: "Browser Tools - Free Online Tools",
+        alt: "Peridya - Free Online Tools",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Browser Tools - Free Online Tools for Productivity",
+    title: "150+ Free Online Tools & AI Utilities",
     description:
-      "Discover 30+ free browser-based tools for productivity. No servers, full privacy.",
-    images: ["/og-image.png"],
+      "Free online PDF, image, video, audio, AI and developer tools. No signup required.",
+    images: ["/peridya-og.png"],
   },
   alternates: {
-    canonical: "https://peridya.com",
+    canonical: "https://www.peridya.com",
+    languages: hreflangLanguages("/"),
   },
   category: "technology",
 };

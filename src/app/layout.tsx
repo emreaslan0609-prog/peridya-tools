@@ -69,15 +69,15 @@ export const metadata: Metadata = {
     "مولد كلمات المرور",
     "أدوات مجانية للمطورين",
   ],
-  authors: [{ name: "aghyadev" }],
-  creator: "aghyadev",
+  authors: [{ name: "Peridya" }],
+  creator: "Peridya",
   publisher: "Peridya",
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
-  metadataBase: new URL("https://peridya.com"),
+  metadataBase: new URL("https://www.peridya.com"),
   alternates: {
     canonical: "/",
   },
@@ -85,14 +85,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     alternateLocale: ogAlternateLocales(),
-    url: "https://peridya.com",
+    url: "https://www.peridya.com",
     title: "Peridya | Free Browser-Based Productivity Tools",
     description:
       "Essential browser-based tools for productivity. No servers. Full privacy. | أدواتك — كل أدوات المتصفح في مكان واحد. بدون خوادم. خصوصية تامة.",
     siteName: "Peridya",
     images: [
       {
-        url: "/og-image.png",
+        url: "/peridya-og.png",
         width: 1200,
         height: 630,
         alt: "Peridya - Essential Browser-Based Productivity Tools",
@@ -104,7 +104,7 @@ export const metadata: Metadata = {
     title: "Peridya | Free Browser-Based Productivity Tools",
     description:
       "Essential browser-based tools for productivity. No servers. Full privacy. | أدواتك — كل أدوات المتصفح في مكان واحد. بدون خوادم. خصوصية تامة.",
-    images: ["/og-image.png"],
+    images: ["/peridya-og.png"],
   },
   robots: {
     index: true,
@@ -122,10 +122,9 @@ export const metadata: Metadata = {
   referrer: "origin-when-cross-origin",
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
       { url: "/icon.svg", type: "image/svg+xml" },
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    apple: [{ url: "/icon.svg", sizes: "any" }],
     other: [
       {
         rel: "mask-icon",

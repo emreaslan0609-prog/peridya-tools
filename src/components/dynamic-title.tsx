@@ -16,8 +16,8 @@ export function DynamicTitle() {
       const current = document.title;
       const next =
         locale === "ar"
-          ? current.replace(/BrowseryTools/g, "أدواتك")
-          : current.replace(/أدواتك/g, "BrowseryTools");
+          ? current.replace(/Peridya/g, "أدواتك")
+          : current.replace(/أدواتك/g, "Peridya");
       // Only write when the substitution changes something. Assigning
       // document.title always replaces the <title> text node — even for an
       // identical string — which re-fires this very observer. On pages that

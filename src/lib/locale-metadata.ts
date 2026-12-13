@@ -141,13 +141,13 @@ export async function generateLocalizedHomeMetadata(locale: Locale): Promise<Met
     title,
     description,
     openGraph: openGraphFor("/", locale, title, description, [
-      { url: `${SITE_URL}/og-image.png`, width: 1200, height: 630, alt: title },
+      { url: `${SITE_URL}/peridya-og.png`, width: 1200, height: 630, alt: title },
     ]),
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [`${SITE_URL}/og-image.png`],
+      images: [`${SITE_URL}/peridya-og.png`],
     },
     alternates: alternatesFor("/", locale),
     category: "technology",
@@ -165,13 +165,13 @@ export async function generateLocalizedBlogMetadata(locale: Locale): Promise<Met
     title,
     description,
     openGraph: openGraphFor("/blog", locale, title, description, [
-      { url: `${SITE_URL}/og-image.png`, width: 1200, height: 630, alt: title },
+      { url: `${SITE_URL}/peridya-og.png`, width: 1200, height: 630, alt: title },
     ]),
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [`${SITE_URL}/og-image.png`],
+      images: [`${SITE_URL}/peridya-og.png`],
     },
     alternates: alternatesFor("/blog", locale),
   };

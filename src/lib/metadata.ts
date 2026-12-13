@@ -13,7 +13,7 @@ export function generateToolMetadata(href: string): Metadata {
     };
   }
 
-  const baseUrl = "https://peridya.com";
+  const baseUrl = "https://www.peridya.com";
   const toolUrl = `${baseUrl}${href}`;
 
   // Short, natural title: tool name + a genuine differentiator (client-side,
@@ -38,9 +38,9 @@ export function generateToolMetadata(href: string): Metadata {
   return {
     title: seoTitle,
     description: seoDescription,
-    authors: [{ name: "Browser Tools" }],
-    creator: "Browser Tools",
-    publisher: "Browser Tools",
+    authors: [{ name: "Peridya" }],
+    creator: "Peridya",
+    publisher: "Peridya",
     robots: {
       index: true,
       follow: true,
@@ -86,7 +86,7 @@ export function generatePageMetadata(
   description: string,
   path: string = ""
 ): Metadata {
-  const baseUrl = "https://peridya.com";
+  const baseUrl = "https://www.peridya.com";
   const pageUrl = `${baseUrl}${path}`;
 
   // Callers already pass a complete, page-specific title/description (see
@@ -98,9 +98,9 @@ export function generatePageMetadata(
   return {
     title: seoPageTitle,
     description: seoPageDescription,
-    authors: [{ name: "Browser Tools" }],
-    creator: "Browser Tools",
-    publisher: "Browser Tools",
+    authors: [{ name: "Peridya" }],
+    creator: "Peridya",
+    publisher: "Peridya",
     robots: {
       index: true,
       follow: true,
@@ -122,7 +122,7 @@ export function generatePageMetadata(
       siteName: "Peridya",
       images: [
         {
-          url: "/og-image.png",
+          url: "/peridya-og.png",
           width: 1200,
           height: 630,
           alt: seoPageTitle,
@@ -133,7 +133,7 @@ export function generatePageMetadata(
       card: "summary_large_image",
       title: seoPageTitle,
       description: seoPageDescription,
-      images: ["/og-image.png"],
+      images: ["/peridya-og.png"],
     },
     alternates: {
       canonical: pageUrl,
