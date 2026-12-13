@@ -14,9 +14,7 @@
  * chrome-switchover task wires it in. It renders standalone.
  */
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import { StarIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { tools } from "@/lib/tools-config";
@@ -35,44 +33,6 @@ const CATEGORIES = tools
   .slice()
   .sort((a, b) => a.order - b.order)
   .map((c) => ({ id: c.id, count: c.items.length }));
-
-const GITHUB_REPO = "emreaslan0609-prog/peridya-tools";
-const GITHUB_URL = `https://github.com/${GITHUB_REPO}`;
-
-/* Real star count from the GitHub API — cached per session, hidden on failure.
-   Never render a made-up number (spec §3 hard rule). */
-function useGithubStars(repo = GITHUB_REPO) {
-  const [stars, setStars] = useState<number | null>(null);
-  useEffect(() => {
-    try {
-      const cached = sessionStorage.getItem("gh-stars");
-      if (cached) {
-        setStars(Number(cached));
-        return;
-      }
-    } catch {
-      /* sessionStorage unavailable — fall through to a live fetch */
-    }
-    fetch(`https://api.github.com/repos/${repo}`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (typeof d?.stargazers_count === "number") {
-          try {
-            sessionStorage.setItem("gh-stars", String(d.stargazers_count));
-          } catch {
-            /* ignore */
-          }
-          setStars(d.stargazers_count);
-        }
-      })
-      .catch(() => {});
-  }, [repo]);
-  return stars;
-}
-
-function formatStars(n: number) {
-  return n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k` : String(n);
-}
 
 function NewTag({ label }: { label: string }) {
   return (
@@ -99,7 +59,6 @@ export function Rail({
   const t = useTranslations("Rail");
   const tc = useTranslations("ToolsConfig");
   const tCommon = useTranslations("Common");
-  const stars = useGithubStars();
 
   const catButton = (id: string | null, label: string) => {
     const active = activeCategory === id;
@@ -153,18 +112,6 @@ export function Rail({
       <nav className={s.railNav}>
         {catButton(null, t("everything"))}
         {CATEGORIES.map((c) => catButton(c.id, tc(`categoriesShort.${c.id}` as never)))}
-        <div className={s.railGroupGap} />
-        <a className={s.railLink} href={GITHUB_URL} target="_blank" rel="noreferrer">
-          <span className={s.githubRow}>
-            {t("github")}
-            {stars !== null && (
-              <span className={s.starBadge}>
-                <StarIcon size={10.5} strokeWidth={2} />
-                {formatStars(stars)}
-              </span>
-            )}
-          </span>
-        </a>
       </nav>
 
       <div className={s.railBottom}>

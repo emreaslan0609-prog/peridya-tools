@@ -39,7 +39,6 @@ const MATRIX = tools
 
 export default function Footer() {
   const tc = useTranslations("ToolsConfig");
-  const tRail = useTranslations("Rail");
   const tFooter = useTranslations("Tools.Footer");
   const tLegal = useTranslations("Legal.nav");
   const year = new Date().getFullYear();
@@ -65,14 +64,6 @@ export default function Footer() {
 
       <div className={s.bar}>
         <span className={s.copyright}>© {year} Peridya · AGPL-3.0</span>
-        <a
-          className={s.metaLink}
-          href={GITHUB_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {tRail("github")}
-        </a>
         <a
           className={s.metaLink}
           href={GITHUB_URL}
