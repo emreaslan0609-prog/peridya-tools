@@ -5,7 +5,7 @@ import { findToolByHref } from "./tools-config";
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
 
-const BRAND = "BrowseryTools";
+const BRAND = "Peridya";
 
 /**
  * Renders a branded 1200x630 OpenGraph image for a given tool slug.
@@ -101,7 +101,7 @@ export function generateToolOgImage(slug: string): ImageResponse {
               fontWeight: 800,
             }}
           >
-            B
+            P
           </div>
           <div style={{ display: "flex", fontSize: 40, fontWeight: 700 }}>
             {BRAND}
@@ -114,7 +114,7 @@ export function generateToolOgImage(slug: string): ImageResponse {
               marginLeft: 8,
             }}
           >
-            browserytools.com
+            peridya.com
           </div>
         </div>
       </div>

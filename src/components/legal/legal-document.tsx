@@ -15,7 +15,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import s from "./legal-document.module.css";
 
-const GITHUB_URL = "https://github.com/aghyad97/browserytools";
+const GITHUB_URL = "https://github.com/emreaslan0609-prog/peridya-tools";
 export const LEGAL_ISSUES_URL = `${GITHUB_URL}/issues`;
 export const LEGAL_LICENSE_URL = `${GITHUB_URL}/blob/main/LICENSE`;
 

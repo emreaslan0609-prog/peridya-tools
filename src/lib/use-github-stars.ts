@@ -15,7 +15,7 @@ import { useEffect, useState } from "react";
  * owner (2026-07-16), so the rail stays untouched.
  */
 
-export const GITHUB_REPO = "aghyad97/browserytools";
+export const GITHUB_REPO = "emreaslan0609-prog/peridya-tools";
 export const GITHUB_URL = `https://github.com/${GITHUB_REPO}`;
 
 export function useGithubStars(repo = GITHUB_REPO): number | null {

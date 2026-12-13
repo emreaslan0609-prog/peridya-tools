@@ -3,7 +3,7 @@ import { LegalDocument } from "@/components/legal/legal-document";
 
 export const metadata = generatePageMetadata(
   "Privacy Policy",
-  "How BrowseryTools handles your data: no accounts, on-device processing, and aggregate analytics only.",
+  "How Peridya handles your data: no accounts, on-device processing, and aggregate analytics only.",
   "/privacy"
 );
 

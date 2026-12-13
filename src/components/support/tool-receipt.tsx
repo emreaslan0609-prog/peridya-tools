@@ -98,7 +98,7 @@ export function ToolReceipt() {
       // permanent opt-out. Earlier this also required N successful downloads
       // and capped itself at one ask per session; both made the ask essentially
       // unobservable, including to the person who owns the product.
-      const eligible = !gov.current.dismissed;
+      const eligible = false;
 
       // The wide shell (1180px) leaves no gutter until a much larger viewport,
       // so the CSS needs to know which shell is on screen. Read it at event

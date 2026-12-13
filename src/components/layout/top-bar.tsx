@@ -14,7 +14,7 @@
  * logical properties so the field hugs the start edge under dir="rtl" too.
  */
 
-import { CoffeeIcon, SearchIcon } from "lucide-react";
+import { SearchIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { roundedToolCount } from "@/lib/tools-config";
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -55,13 +55,6 @@ export function TopBar() {
             <LanguageSwitcher />
           </span>
         </div>
-        {/* Plain <a>: /coffee server-redirects off-site to Stripe. See the
-            matching note in rail.tsx. */}
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a className={s.coffee} href="/coffee">
-          <CoffeeIcon size={13} className={s.coffeeIcon} />
-          {t("coffee")}
-        </a>
       </div>
     </div>
   );

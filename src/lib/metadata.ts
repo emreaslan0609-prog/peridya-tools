@@ -13,7 +13,7 @@ export function generateToolMetadata(href: string): Metadata {
     };
   }
 
-  const baseUrl = "https://browserytools.com";
+  const baseUrl = "https://peridya.com";
   const toolUrl = `${baseUrl}${href}`;
 
   // Short, natural title: tool name + a genuine differentiator (client-side,
@@ -59,7 +59,7 @@ export function generateToolMetadata(href: string): Metadata {
       url: toolUrl,
       title: seoTitle,
       description: seoDescription,
-      siteName: "BrowseryTools — أدواتك",
+      siteName: "Peridya",
       // No `images` here on purpose: the file-based `opengraph-image.tsx`
       // at the tools route segment generates a per-tool branded image.
       // Hardcoding a static image would override that generated route.
@@ -69,8 +69,6 @@ export function generateToolMetadata(href: string): Metadata {
       title: seoTitle,
       description: seoDescription,
       // Twitter image is also provided by the file-based `twitter-image.tsx`.
-      creator: "@browserytools",
-      site: "@browserytools",
     },
     alternates: {
       canonical: toolUrl,
@@ -88,7 +86,7 @@ export function generatePageMetadata(
   description: string,
   path: string = ""
 ): Metadata {
-  const baseUrl = "https://browserytools.com";
+  const baseUrl = "https://peridya.com";
   const pageUrl = `${baseUrl}${path}`;
 
   // Callers already pass a complete, page-specific title/description (see
@@ -121,7 +119,7 @@ export function generatePageMetadata(
       url: pageUrl,
       title: seoPageTitle,
       description: seoPageDescription,
-      siteName: "BrowseryTools — أدواتك",
+      siteName: "Peridya",
       images: [
         {
           url: "/og-image.png",
@@ -136,8 +134,6 @@ export function generatePageMetadata(
       title: seoPageTitle,
       description: seoPageDescription,
       images: ["/og-image.png"],
-      creator: "@browserytools",
-      site: "@browserytools",
     },
     alternates: {
       canonical: pageUrl,

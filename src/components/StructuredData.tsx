@@ -15,7 +15,7 @@ export default function StructuredData({
   toolCategory,
   toolUrl,
 }: StructuredDataProps) {
-  const baseUrl = "https://browserytools.com";
+  const baseUrl = "https://peridya.com";
   const allTools = getCatalogTools().filter((tool) => tool.available);
 
   const getWebsiteStructuredData = () => ({
@@ -110,7 +110,7 @@ export default function StructuredData({
       height: 512,
     },
     sameAs: [
-      "https://github.com/aghyad97/browserytools",
+      "https://github.com/emreaslan0609-prog/peridya-tools",
       "https://x.com/aghyadev",
     ],
     contactPoint: {

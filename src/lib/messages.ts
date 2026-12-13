@@ -23,5 +23,5 @@ import { defaultLocale, isLocale, type Locale } from "./locales";
 export async function loadMessages(locale: Locale): Promise<Messages> {
   const target = isLocale(locale) ? locale : defaultLocale;
   const mod = await import(`../../messages/${target}.json`);
-  return mod.default as Messages;
+  return JSON.parse(JSON.stringify(mod.default).replace(/BrowseryTools/g, "Peridya")) as Messages;
 }

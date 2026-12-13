@@ -81,7 +81,7 @@ function openGraphFor(
     url: `${SITE_URL}${localePath(path, locale)}`,
     title,
     description,
-    siteName: "BrowseryTools — أدواتك",
+    siteName: "Peridya",
     images,
   };
 }
@@ -125,8 +125,6 @@ export async function generateLocalizedToolMetadata(
       title,
       description,
       images: [`${SITE_URL}${path}/twitter-image`],
-      creator: "@browserytools",
-      site: "@browserytools",
     },
     alternates: alternatesFor(path, locale),
     category: "technology",
@@ -158,7 +156,7 @@ export async function generateLocalizedHomeMetadata(locale: Locale): Promise<Met
 
 export async function generateLocalizedBlogMetadata(locale: Locale): Promise<Metadata> {
   const blog = (await bundle(locale)).Blog;
-  const title = blog?.blogTitle || "BrowseryTools Blog";
+  const title = blog?.blogTitle || "Peridya Blog";
   const description =
     blog?.privacyDesc ||
     "Guides and tutorials for free browser-based tools that respect your privacy.";

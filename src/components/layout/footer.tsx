@@ -19,7 +19,7 @@ import { tools } from "@/lib/tools-config";
 import { LEGAL_LICENSE_URL } from "@/components/legal/legal-document";
 import s from "./footer.module.css";
 
-const GITHUB_URL = "https://github.com/aghyad97/browserytools";
+const GITHUB_URL = "https://github.com/emreaslan0609-prog/peridya-tools";
 
 /* Locale-independent matrix — category id + tool slugs; labels via i18n. */
 const MATRIX = tools
@@ -64,7 +64,7 @@ export default function Footer() {
       </nav>
 
       <div className={s.bar}>
-        <span className={s.copyright}>{tFooter("copyright", { year })}</span>
+        <span className={s.copyright}>© {year} Peridya · AGPL-3.0</span>
         <a
           className={s.metaLink}
           href={GITHUB_URL}
@@ -89,6 +89,7 @@ export default function Footer() {
         >
           {tLegal("license")}
         </a>
+        <a className={s.metaLink} href="https://github.com/aghyad97/browserytools" target="_blank" rel="noopener noreferrer">BrowseryTools (upstream)</a>
         <Link className={s.metaLink} href="/privacy">
           {tLegal("privacy")}
         </Link>

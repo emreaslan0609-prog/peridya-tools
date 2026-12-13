@@ -38,8 +38,8 @@ const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
 
 export const metadata: Metadata = {
   title: {
-    default: "BrowseryTools — أدواتك | Free Browser-Based Productivity Tools",
-    template: "%s | BrowseryTools — أدواتك",
+    default: "Peridya | Free Browser-Based Productivity Tools",
+    template: "%s | Peridya",
   },
   description:
     "Essential browser-based tools for productivity. No servers. Full privacy. Convert files, compress images, generate passwords, format code, and more — all in your browser. | أدواتك — كل أدوات المتصفح في مكان واحد. بدون خوادم. خصوصية تامة.",
@@ -71,13 +71,13 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "aghyadev" }],
   creator: "aghyadev",
-  publisher: "aghyadev",
+  publisher: "Peridya",
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
-  metadataBase: new URL("https://browserytools.com"),
+  metadataBase: new URL("https://peridya.com"),
   alternates: {
     canonical: "/",
   },
@@ -85,28 +85,26 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     alternateLocale: ogAlternateLocales(),
-    url: "https://browserytools.com",
-    title: "BrowseryTools — أدواتك | Free Browser-Based Productivity Tools",
+    url: "https://peridya.com",
+    title: "Peridya | Free Browser-Based Productivity Tools",
     description:
       "Essential browser-based tools for productivity. No servers. Full privacy. | أدواتك — كل أدوات المتصفح في مكان واحد. بدون خوادم. خصوصية تامة.",
-    siteName: "BrowseryTools — أدواتك",
+    siteName: "Peridya",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "BrowseryTools - Essential Browser-Based Productivity Tools",
+        alt: "Peridya - Essential Browser-Based Productivity Tools",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "BrowseryTools — أدواتك | Free Browser-Based Productivity Tools",
+    title: "Peridya | Free Browser-Based Productivity Tools",
     description:
       "Essential browser-based tools for productivity. No servers. Full privacy. | أدواتك — كل أدوات المتصفح في مكان واحد. بدون خوادم. خصوصية تامة.",
     images: ["/og-image.png"],
-    creator: "@aghyadev",
-    site: "@aghyadev",
   },
   robots: {
     index: true,
@@ -140,13 +138,12 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "BrowseryTools",
+    title: "Peridya",
   },
   other: {
     "msapplication-TileColor": "#161615",
     "msapplication-config": "/browserconfig.xml",
-    github: "https://github.com/aghyad97",
-    x: "https://twitter.com/aghyadev",
+    github: "https://github.com/emreaslan0609-prog/peridya-tools",
   },
 };
 

@@ -14,13 +14,12 @@
  * chrome-switchover task wires it in. It renders standalone.
  */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { CoffeeIcon, StarIcon } from "lucide-react";
+import { StarIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { tools } from "@/lib/tools-config";
-import { SPONSORS, ROTATE_MS, type Sponsor } from "@/lib/sponsors";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { SoundSwitcher } from "@/components/sound-switcher";
@@ -37,7 +36,7 @@ const CATEGORIES = tools
   .sort((a, b) => a.order - b.order)
   .map((c) => ({ id: c.id, count: c.items.length }));
 
-const GITHUB_REPO = "aghyad97/browserytools";
+const GITHUB_REPO = "emreaslan0609-prog/peridya-tools";
 const GITHUB_URL = `https://github.com/${GITHUB_REPO}`;
 
 /* Real star count from the GitHub API — cached per session, hidden on failure.
@@ -100,7 +99,6 @@ export function Rail({
   const t = useTranslations("Rail");
   const tc = useTranslations("ToolsConfig");
   const tCommon = useTranslations("Common");
-  const tLanding = useTranslations("Landing");
   const stars = useGithubStars();
 
   const catButton = (id: string | null, label: string) => {
@@ -149,7 +147,7 @@ export function Rail({
         </span>
         {/* Brand wordmark stays English in every locale (user ruling 2026-07-13);
             the aria-label above remains localized. */}
-        <span className={s.railWordmark}>BrowseryTools</span>
+        <span className={s.railWordmark}>Peridya</span>
       </Link>
 
       <nav className={s.railNav}>
@@ -170,7 +168,6 @@ export function Rail({
       </nav>
 
       <div className={s.railBottom}>
-        <SponsorRotator label={t("sponsorLabel")} />
         {/* Utility row — coffee CTA + theme/sound/language switchers. Desktop
             (>900px) carries these in the top bar's end cluster (top-bar.tsx);
             the mobile drawer (sheet) is where small-screen users find them,
@@ -179,16 +176,6 @@ export function Rail({
             and the top bar is hidden <900px. */}
         {variant === "sheet" && (
         <div className={s.railUtilities}>
-          {/* A plain <a> on purpose: /coffee is a server route whose only job
-              is to redirect off-site to Stripe, which the client router cannot
-              follow. The rule only fires now because the new root-level
-              [locale] segment makes every single-segment path look like an
-              internal page. */}
-          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-          <a className={s.railCoffee} href="/coffee">
-            <CoffeeIcon size={13} className={s.coffeeIcon} />
-            {tLanding("coffee")}
-          </a>
           <div className={s.railSwitchers}>
             <span title={t("theme")}>
               <ThemeSwitcher />
@@ -205,72 +192,3 @@ export function Rail({
   );
 }
 
-/* Rotates sponsors every ROTATE_MS with a thin progress line.
-   Pauses on hover (like a toast). Renders nothing when no sponsors. */
-function SponsorRotator({ label }: { label: string }) {
-  const t = useTranslations("Rail");
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const elapsed = useRef(0);
-
-  useEffect(() => {
-    if (SPONSORS.length < 2 || paused) return;
-    const started = performance.now() - elapsed.current;
-    const timer = setInterval(() => {
-      elapsed.current = performance.now() - started;
-      if (elapsed.current >= ROTATE_MS) {
-        elapsed.current = 0;
-        setIndex((i) => (i + 1) % SPONSORS.length);
-      }
-    }, 100);
-    return () => clearInterval(timer);
-  }, [paused, index]);
-
-  if (SPONSORS.length === 0) return null;
-  const sp: Sponsor = SPONSORS[index];
-
-  return (
-    <div
-      className={`${s.railSponsor} ${paused ? s.sponsorPaused : ""}`}
-      data-testid="rail-sponsor"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      <div className={s.sponsorEyebrow}>{label}</div>
-      <div className={s.sponsorInner} key={sp.name}>
-        <div className={s.sponsorHead}>
-          <img
-            className={s.sponsorLogo}
-            src={sp.icon}
-            alt={sp.name}
-            width={32}
-            height={32}
-          />
-          <div>
-            <div className={s.railSponsorName}>{sp.name}</div>
-            <div className={s.sponsorTag}>{t(`maker.${sp.id}.tag` as never)}</div>
-          </div>
-        </div>
-        <div className={s.railSponsorText}>{t(`maker.${sp.id}.desc` as never)}</div>
-        {sp.href ? (
-          <a className={s.sponsorCta} href={sp.href} target="_blank" rel="noreferrer">
-            {t(`maker.${sp.id}.cta` as never)} <span aria-hidden>→</span>
-          </a>
-        ) : (
-          <button className={s.sponsorCta}>
-            {t(`maker.${sp.id}.cta` as never)} <span aria-hidden>→</span>
-          </button>
-        )}
-      </div>
-      {SPONSORS.length > 1 && (
-        <div className={s.sponsorTrack}>
-          <div
-            className={s.sponsorFill}
-            key={`${sp.name}-${paused ? "p" : "r"}`}
-            style={{ animationDelay: `-${elapsed.current}ms` }}
-          />
-        </div>
-      )}
-    </div>
-  );
-}
