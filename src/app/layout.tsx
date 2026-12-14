@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, IBM_Plex_Sans_Arabic } from "next/font/google";
 import localFont from "next/font/local";
+import Script from "next/script";
 import { cookies, headers } from "next/headers";
 import "./globals.css";
 import { Providers } from "@/providers/providers";
@@ -200,6 +201,16 @@ export default async function RootLayout({
         >
           {children}
         </Providers>
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-LLH3J3CTZY"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-LLH3J3CTZY');`}
+        </Script>
       </body>
     </html>
   );
